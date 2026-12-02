@@ -162,7 +162,7 @@ em.soft { font-style: italic; color: var(--clay); }
     position: fixed; inset: 0 0 0 auto; width: min(340px, 88vw);
     flex-direction: column; align-items: stretch; gap: 4px;
     background: var(--cream);
-    padding: 96px 24px 24px;
+    padding: 128px 24px 24px;
     box-shadow: -10px 0 40px rgba(0,0,0,.12);
     transform: translateX(100%);
     visibility: hidden;
@@ -546,10 +546,12 @@ a.contact-rows__value:hover { color: var(--clay-dark); text-decoration: underlin
 /* ---------- Holiday closures notice (filled in by main.js) ---------- */
 .holiday-notice { background: var(--clay-soft); color: var(--clay-dark); font-size: .95rem; text-align: center; border-bottom: 1px solid #E8C9B6; }
 .holiday-notice__short { display: none; }
-@media (max-width: 760px) {
+/* Short dates-only line on smaller screens keeps the sticky header compact */
+@media (max-width: 1100px) {
   .holiday-notice__long { display: none; }
   .holiday-notice__short { display: inline; }
 }
+.site-header .holiday-notice .container { display: block; min-height: 0; }
 .holiday-notice .container { padding-top: 10px; padding-bottom: 10px; }
 .holiday-hours { list-style: none; margin: 12px 0 0; padding: 12px 14px; background: var(--clay-soft); border-radius: 12px; color: var(--clay-dark); font-size: .95rem; }
 .holiday-hours li { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }

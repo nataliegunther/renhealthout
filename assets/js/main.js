@@ -104,8 +104,9 @@
       parts.map(function (p) { return p.names + " (" + p.when + ")"; }).join(" and ") + ".</span>" +
       '<span class="holiday-notice__short">' +
       parts.map(function (p) { return p.short; }).join(" & ") + ".</span></div>";
-    var topbar = document.querySelector(".topbar");
-    if (topbar) topbar.parentNode.insertBefore(bar, topbar);
+    // Inside the sticky header, so it stays on screen while scrolling.
+    var header = document.querySelector(".site-header");
+    if (header) header.insertBefore(bar, header.firstChild);
 
     document.querySelectorAll(".hours-table").forEach(function (t) {
       var ul = document.createElement("ul");
