@@ -14,10 +14,12 @@ A plain HTML/CSS website (no build step) designed to be hosted free on **GitHub 
 ## Phone numbers and Patient Portal link
 The office phone, counseling phone, medical fax, counseling fax, and InSync sign-in address are all set in **`assets/js/site-config.js`** (`officePhone`, `counselingPhone`, `fax`, `counselingFax`, `portalUrl`). Change them there and every page updates, including the tap-to-call links. The one exception is the Google search description at the top of `contact.html`, which lists the office phone and must be changed by hand.
 
-That file also has an optional `weaveTextConnectSrc` setting for a Weave chat bubble, which is currently blank.
+That file also has the Fullscript supplement link (`fullscriptUrl`), the holiday closures list with its start and remove-on dates, and an optional `weaveTextConnectSrc` setting for a Weave chat bubble, which is currently blank.
+
+**After changing `styles.css`, `main.js`, or `site-config.js`:** update the `?v=` date on those three links near the top and bottom of every page (for example `styles.css?v=2026-12-02`). Browsers keep their saved copy of these files otherwise, and visitors can see the new page with the old styling for a while.
 
 ## Logo
-The logo is `assets/images/logo.png`, with `logo-white.png` for the dark footer. The browser tab icon is `favicon.png`, with `favicon-dark.png` (white) for dark mode, and `apple-touch-icon.png` is used on phones. To replace the logo, save new files with the same names.
+The header logo is `assets/images/logo-horizontal.svg` (navy), with `logo-horizontal-white.svg` for the dark footer. Both were made from the client's Icon Mark and Word Mark files with ", LLC" removed. The browser tab icon is `favicon.svg` (navy, switches to white in dark mode), with `favicon.png` / `favicon-dark.png` as backups, and `apple-touch-icon.png` is used when someone saves the site to their phone's home screen.
 
 ## Photos
 In `assets/images/`. To swap one, save the new photo with the same file name.
