@@ -57,6 +57,66 @@
   wire("[data-portal-link]", cfg.portalUrl,
     "Our patient portal link is coming soon. Please call " + (cfg.officePhone || "our office") + " for help.");
 
+  wire("[data-fullscript-link]", cfg.fullscriptUrl,
+    "Our supplement store link is coming soon. Please call " + (cfg.officePhone || "our office") + " for help.");
+
+  /* ---------- Holiday closures from site-config.js ---------- */
+  (function () {
+    var list = cfg.holidayClosures || [];
+    var now = new Date();
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+    if (!list.length || (cfg.holidayNoticeFrom && today < cfg.holidayNoticeFrom)) return;
+    var upcoming = list.filter(function (h) { return h.date >= today; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    if (!upcoming.length) return;
+
+    var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var asDate = function (s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); };
+    var dayText = function (dt) { return DAYS[dt.getDay()] + ", " + MONTHS[dt.getMonth()] + " " + dt.getDate(); };
+
+    // Group back-to-back days: "Christmas Eve & Christmas Day (Thu, Dec 24 – Fri, Dec 25)"
+    var groups = [];
+    upcoming.forEach(function (h) {
+      var dt = asDate(h.date), g = groups[groups.length - 1];
+      if (g && Math.round((dt - g.end) / 86400000) === 1) { g.end = dt; g.names.push(h.name); }
+      else groups.push({ start: dt, end: dt, names: [h.name] });
+    });
+    var parts = groups.map(function (g) {
+      var md = function (dt) { return MONTHS[dt.getMonth()] + " " + dt.getDate(); };
+      var short = g.start === g.end ? md(g.start)
+        : g.start.getMonth() === g.end.getMonth() ? md(g.start) + "–" + g.end.getDate()
+        : md(g.start) + " – " + md(g.end);
+      return {
+        names: g.names.join(" & "),
+        when: g.start === g.end ? dayText(g.start) : dayText(g.start) + " – " + dayText(g.end),
+        short: short
+      };
+    });
+
+    // Full sentence on larger screens, short dates-only line on phones.
+    var bar = document.createElement("div");
+    bar.className = "holiday-notice";
+    bar.setAttribute("role", "note");
+    bar.innerHTML = '<div class="container"><strong>Holiday hours:</strong> ' +
+      '<span class="holiday-notice__long">We\'re closed ' +
+      parts.map(function (p) { return p.names + " (" + p.when + ")"; }).join(" and ") + ".</span>" +
+      '<span class="holiday-notice__short">Closed ' +
+      parts.map(function (p) { return p.short; }).join(" & ") + ".</span></div>";
+    var topbar = document.querySelector(".topbar");
+    if (topbar) topbar.parentNode.insertBefore(bar, topbar);
+
+    document.querySelectorAll(".hours-table").forEach(function (t) {
+      var ul = document.createElement("ul");
+      ul.className = "holiday-hours";
+      ul.innerHTML = '<li class="holiday-hours__title">Holiday closures</li>' + parts.map(function (p) {
+        return "<li><span>" + p.names + "</span><span>" + p.when + "</span></li>";
+      }).join("");
+      t.parentNode.insertBefore(ul, t.nextSibling);
+    });
+  })();
+
   /* ---------- Weave Text Connect chat bubble ---------- */
   if (cfg.weaveTextConnectSrc) {
     var s = document.createElement("script");

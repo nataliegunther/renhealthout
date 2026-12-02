@@ -1,6 +1,7 @@
 /* ============================================================
    SITE SETTINGS — this is the only file you need to edit
-   to change the phone numbers, fax number, or patient portal link.
+   to change the phone numbers, fax number, portal and supplement links,
+   or holiday closures.
    Type each value between the quotes, save, and push.
    ============================================================ */
 window.SITE_CONFIG = {
@@ -15,6 +16,22 @@ window.SITE_CONFIG = {
   // Get the exact link from InSync — it usually looks like
   // "https://XXXXintouch.insynchcs.com/Login"
   portalUrl: "https://renewedhealthoutreachintouch.insynchcs.com/",
+
+  // Fullscript supplement store link (the "Supplements" button).
+  fullscriptUrl: "https://us.fullscript.com/welcome/jfuehrer",
+
+  // Holiday closures. A notice shows at the top of every page (and under the
+  // hours on the Contact page) starting on holidayNoticeFrom. Each date drops
+  // off the notice once it has passed, and the whole notice disappears on its
+  // own the day after the last closed date. Dates are written "YYYY-MM-DD".
+  // For next year, replace the list and the start date.
+  holidayNoticeFrom: "2026-12-01",
+  holidayClosures: [
+    { date: "2026-12-24", name: "Christmas Eve" },
+    { date: "2026-12-25", name: "Christmas Day" },
+    { date: "2026-12-31", name: "New Year's Eve" },
+    { date: "2027-01-01", name: "New Year's Day" }
+  ],
 
   // Optional: Weave Text Connect chat bubble.
   // In Weave's Text Connect setup page, copy ONLY the address inside src="..."

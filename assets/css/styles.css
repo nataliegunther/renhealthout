@@ -106,6 +106,8 @@ em.soft { font-style: italic; color: var(--clay); }
 .btn--blue:hover { background: var(--blue-dark); color: var(--white); }
 .btn--ghost { background: transparent; color: var(--blue-dark); border-color: var(--sand); }
 .btn--ghost:hover { border-color: var(--blue); color: var(--blue); }
+.btn--outline { background: transparent; color: var(--clay); border-color: var(--clay); }
+.btn--outline:hover { background: var(--clay-soft); color: var(--clay-dark); border-color: var(--clay-dark); }
 .btn--light { background: var(--white); color: var(--blue-dark); }
 .btn--light:hover { background: var(--linen); color: var(--blue-dark); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -128,7 +130,7 @@ em.soft { font-style: italic; color: var(--clay); }
   -webkit-backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 80px; }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 80px; max-width: 1280px; }
 
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--blue-dark); }
 .brand:hover { color: var(--blue-dark); }
@@ -137,14 +139,16 @@ em.soft { font-style: italic; color: var(--clay); }
 .brand-name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; }
 .brand-sub { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 
-.site-nav { display: flex; align-items: center; gap: 6px; }
+.site-nav { display: flex; align-items: center; gap: 2px; }
+.site-nav a { white-space: nowrap; }
+@media (min-width: 1201px) { .site-header .brand-sub { white-space: nowrap; } }
 .site-nav a.nav-link {
   text-decoration: none; color: var(--ink); font-weight: 600; font-size: .98rem;
-  padding: 8px 12px; border-radius: 999px;
+  padding: 8px 10px; border-radius: 999px;
 }
 .site-nav a.nav-link:hover { background: var(--linen); color: var(--blue-dark); }
 .site-nav a.nav-link[aria-current="page"] { color: var(--clay); }
-.site-nav .btn { margin-left: 8px; padding: .65em 1.15em; font-size: .95rem; }
+.site-nav .btn { margin-left: 6px; padding: .6em 1em; font-size: .95rem; }
 
 .nav-toggle {
   display: none;
@@ -152,7 +156,8 @@ em.soft { font-style: italic; color: var(--clay); }
 }
 .nav-toggle svg { width: 28px; height: 28px; }
 
-@media (max-width: 960px) {
+/* The full menu needs about 1185px; below that it folds into the menu button. */
+@media (max-width: 1200px) {
   .nav-toggle { display: inline-flex; }
   .site-nav {
     position: fixed; inset: 0 0 0 auto; width: min(340px, 88vw);
@@ -174,6 +179,8 @@ em.soft { font-style: italic; color: var(--clay); }
     content: ""; position: fixed; inset: 0; background: rgba(31, 59, 80, .35); z-index: 40;
   }
   .site-header { z-index: 55; }
+}
+@media (max-width: 960px) {
   .topbar .hours { display: none; }
 }
 
@@ -537,3 +544,16 @@ a.contact-rows__value:hover { color: var(--clay-dark); text-decoration: underlin
 .visit-row .hours-table td { white-space: nowrap; }
 .visit-row .hours-table td:first-child { padding-right: 12px; }
 @media (max-width: 420px) { .visit-row .hours-table td { font-size: .92rem; } }
+
+/* ---------- Holiday closures notice (filled in by main.js) ---------- */
+.holiday-notice { background: var(--clay-soft); color: var(--clay-dark); font-size: .95rem; text-align: center; border-bottom: 1px solid #E8C9B6; }
+.holiday-notice__short { display: none; }
+@media (max-width: 760px) {
+  .holiday-notice__long { display: none; }
+  .holiday-notice__short { display: inline; }
+}
+.holiday-notice .container { padding-top: 10px; padding-bottom: 10px; }
+.holiday-hours { list-style: none; margin: 12px 0 0; padding: 12px 14px; background: var(--clay-soft); border-radius: 12px; color: var(--clay-dark); font-size: .95rem; }
+.holiday-hours li { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.holiday-hours li + li { margin-top: 2px; }
+.holiday-hours__title { font-weight: 700; }
