@@ -7,6 +7,8 @@
 window.SITE_CONFIG = {
   // Phone and fax numbers, written the way they should appear on the site.
   // Every page fills these in automatically, including the tap-to-call links.
+  // If the office number changes, also update it by hand in the Google search
+  // description near the top of contact.html (the <meta name="description"> line).
   officePhone: "402-249-0377",
   counselingPhone: "402-937-1920",
   fax: "402-739-8915",
