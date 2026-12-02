@@ -21,11 +21,13 @@ window.SITE_CONFIG = {
   fullscriptUrl: "https://us.fullscript.com/welcome/jfuehrer",
 
   // Holiday closures. A notice shows at the top of every page (and under the
-  // hours on the Contact page) starting on holidayNoticeFrom. Each date drops
-  // off the notice once it has passed, and the whole notice disappears on its
-  // own the day after the last closed date. Dates are written "YYYY-MM-DD".
-  // For next year, replace the list and the start date.
+  // hours on the Contact page) starting on holidayNoticeFrom. All the dates
+  // stay listed until holidayNoticeBusinessDaysAfter business days after the
+  // last closed date, then the notice disappears on its own.
+  // Dates are written "YYYY-MM-DD". For next year, replace the list and the
+  // start date.
   holidayNoticeFrom: "2026-12-01",
+  holidayNoticeBusinessDaysAfter: 3,
   holidayClosures: [
     { date: "2026-12-24", name: "Christmas Eve" },
     { date: "2026-12-25", name: "Christmas Day" },

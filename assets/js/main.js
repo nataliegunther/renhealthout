@@ -67,14 +67,26 @@
     var pad = function (n) { return (n < 10 ? "0" : "") + n; };
     var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
     if (!list.length || (cfg.holidayNoticeFrom && today < cfg.holidayNoticeFrom)) return;
-    var upcoming = list.filter(function (h) { return h.date >= today; })
-      .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    if (!upcoming.length) return;
+    var upcoming = list.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
 
     var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     var asDate = function (s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); };
     var dayText = function (dt) { return DAYS[dt.getDay()] + ", " + MONTHS[dt.getMonth()] + " " + dt.getDate(); };
+    var iso = function (dt) { return dt.getFullYear() + "-" + pad(dt.getMonth() + 1) + "-" + pad(dt.getDate()); };
+
+    // Keep every date listed until N business days (Mon–Fri, not a closed day)
+    // after the last closure, so callers can see why a reply took longer.
+    var closed = {};
+    upcoming.forEach(function (h) { closed[h.date] = true; });
+    var keep = cfg.holidayNoticeBusinessDaysAfter == null ? 3 : cfg.holidayNoticeBusinessDaysAfter;
+    var lastDay = asDate(upcoming[upcoming.length - 1].date);
+    while (keep > 0) {
+      lastDay.setDate(lastDay.getDate() + 1);
+      var wd = lastDay.getDay();
+      if (wd !== 0 && wd !== 6 && !closed[iso(lastDay)]) keep--;
+    }
+    if (today > iso(lastDay)) return;
 
     // Group back-to-back days: "Christmas Eve & Christmas Day (Thu, Dec 24 – Fri, Dec 25)"
     var groups = [];
@@ -99,10 +111,10 @@
     var bar = document.createElement("div");
     bar.className = "holiday-notice";
     bar.setAttribute("role", "note");
-    bar.innerHTML = '<div class="container"><strong>Holiday hours:</strong> ' +
-      '<span class="holiday-notice__long">We\'re closed ' +
+    bar.innerHTML = '<div class="container"><strong>Holiday closures:</strong> ' +
+      '<span class="holiday-notice__long">' +
       parts.map(function (p) { return p.names + " (" + p.when + ")"; }).join(" and ") + ".</span>" +
-      '<span class="holiday-notice__short">Closed ' +
+      '<span class="holiday-notice__short">' +
       parts.map(function (p) { return p.short; }).join(" & ") + ".</span></div>";
     var topbar = document.querySelector(".topbar");
     if (topbar) topbar.parentNode.insertBefore(bar, topbar);

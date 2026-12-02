@@ -141,7 +141,9 @@ em.soft { font-style: italic; color: var(--clay); }
 
 .site-nav { display: flex; align-items: center; gap: 2px; }
 .site-nav a { white-space: nowrap; }
-@media (min-width: 1201px) { .site-header .brand-sub { white-space: nowrap; } }
+@media (min-width: 1140px) { .site-header .brand-sub { white-space: nowrap; } }
+/* On wide screens the logo is the way home; Home stays in the fold-out menu. */
+@media (min-width: 1081px) { .site-nav a.nav-link--home { display: none; } }
 .site-nav a.nav-link {
   text-decoration: none; color: var(--ink); font-weight: 600; font-size: .98rem;
   padding: 8px 10px; border-radius: 999px;
@@ -156,8 +158,8 @@ em.soft { font-style: italic; color: var(--clay); }
 }
 .nav-toggle svg { width: 28px; height: 28px; }
 
-/* The full menu needs about 1185px; below that it folds into the menu button. */
-@media (max-width: 1200px) {
+/* The full menu needs about 1060px; below that it folds into the menu button. */
+@media (max-width: 1080px) {
   .nav-toggle { display: inline-flex; }
   .site-nav {
     position: fixed; inset: 0 0 0 auto; width: min(340px, 88vw);
