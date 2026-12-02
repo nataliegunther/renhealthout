@@ -20,14 +20,12 @@ window.SITE_CONFIG = {
   // Fullscript supplement store link (the "Supplements" button).
   fullscriptUrl: "https://us.fullscript.com/welcome/jfuehrer",
 
-  // Holiday closures. A notice shows at the top of every page (and under the
-  // hours on the Contact page) starting on holidayNoticeFrom. All the dates
-  // stay listed until holidayNoticeBusinessDaysAfter business days after the
-  // last closed date, then the notice disappears on its own.
-  // Dates are written "YYYY-MM-DD". For next year, replace the list and the
-  // start date.
+  // Holiday closures. A notice listing all of these dates shows at the top of
+  // every page (and under the hours on the Contact page) starting on
+  // holidayNoticeFrom, and disappears on its own starting holidayNoticeRemoveOn.
+  // Dates are written "YYYY-MM-DD". For next year, change all three.
   holidayNoticeFrom: "2026-12-01",
-  holidayNoticeBusinessDaysAfter: 3,
+  holidayNoticeRemoveOn: "2027-01-04",
   holidayClosures: [
     { date: "2026-12-24", name: "Christmas Eve" },
     { date: "2026-12-25", name: "Christmas Day" },

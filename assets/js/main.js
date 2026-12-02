@@ -66,27 +66,15 @@
     var now = new Date();
     var pad = function (n) { return (n < 10 ? "0" : "") + n; };
     var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+    // Show from holidayNoticeFrom; gone starting holidayNoticeRemoveOn.
     if (!list.length || (cfg.holidayNoticeFrom && today < cfg.holidayNoticeFrom)) return;
+    if (cfg.holidayNoticeRemoveOn && today >= cfg.holidayNoticeRemoveOn) return;
     var upcoming = list.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
 
     var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     var asDate = function (s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); };
     var dayText = function (dt) { return DAYS[dt.getDay()] + ", " + MONTHS[dt.getMonth()] + " " + dt.getDate(); };
-    var iso = function (dt) { return dt.getFullYear() + "-" + pad(dt.getMonth() + 1) + "-" + pad(dt.getDate()); };
-
-    // Keep every date listed until N business days (Mon–Fri, not a closed day)
-    // after the last closure, so callers can see why a reply took longer.
-    var closed = {};
-    upcoming.forEach(function (h) { closed[h.date] = true; });
-    var keep = cfg.holidayNoticeBusinessDaysAfter == null ? 3 : cfg.holidayNoticeBusinessDaysAfter;
-    var lastDay = asDate(upcoming[upcoming.length - 1].date);
-    while (keep > 0) {
-      lastDay.setDate(lastDay.getDate() + 1);
-      var wd = lastDay.getDay();
-      if (wd !== 0 && wd !== 6 && !closed[iso(lastDay)]) keep--;
-    }
-    if (today > iso(lastDay)) return;
 
     // Group back-to-back days: "Christmas Eve & Christmas Day (Thu, Dec 24 – Fri, Dec 25)"
     var groups = [];
